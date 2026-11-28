@@ -1,59 +1,59 @@
-# Espaço Lamoniê — CRM e Site para Espaço de Eventos
+# Espaço Lamoniê — CRM and Website for an Event Venue
 
-CRM completo e site público para gestão de um espaço de eventos: agenda, visitas, orçamentos, contratos com assinatura digital, financeiro, marketing, indicações e inteligência artificial aplicada ao negócio.
+Complete CRM and public website to run an event venue: scheduling, visits, quotes, digitally signed contracts, finance, marketing, referrals and artificial intelligence applied to the business.
 
-## Funcionalidades
+## Features
 
-- **Site público e reservas** — day use, visitas técnicas e reservas de evento
-- **CRM de prospecção** com funil de leads via WhatsApp
-- **Agenda** unificada de visitas e eventos
-- **Orçamentos e contratos digitais** com assinatura e acompanhamento público
-- **Financeiro** completo com relatórios
-- **Marketing e cupons**, com painel de métricas
-- **Programa de indicações**, com painel próprio para indicadores (referrers)
-- **Portfólio** público com galeria de fotos dos eventos
-- **Assistente de IA** integrado ao financeiro e ao atendimento
-- **PWA**, instalável como aplicativo
+- **Public website and bookings**: day use, site visits and event reservations
+- **Prospecting CRM** with a WhatsApp lead pipeline
+- **Unified schedule** for visits and events
+- **Quotes and digital contracts** with signature and public tracking
+- **Complete finance module** with reports
+- **Marketing and coupons**, with a metrics dashboard
+- **Referral program**, with a dedicated dashboard for referrers
+- **Public portfolio** with an event photo gallery
+- **AI assistant** integrated with finance and customer service
+- **PWA**, installable as an app
 
-## Stack técnica
+## Tech stack
 
-| Camada | Tecnologia |
+| Layer | Technology |
 |---|---|
 | Frontend | React + TypeScript + Vite |
 | UI | Tailwind CSS + shadcn/ui |
-| Backend / Banco de dados | Supabase (Postgres, Auth, RLS, Edge Functions) |
+| Backend / Database | Supabase (Postgres, Auth, RLS, Edge Functions) |
 | Deploy | Vercel |
 
-## Estrutura do projeto
+## Project structure
 
 ```
 src/
-  pages/              todas as telas (públicas e administrativas)
-  components/financial/ módulo financeiro
-  components/ui/        base de componentes (shadcn/ui)
-  data/, lib/, hooks/    regras de negócio, utilitários e hooks
-  integrations/supabase/ cliente e tipos gerados do Supabase
-supabase/             schema e políticas de segurança (RLS) versionados
+  pages/                 all screens (public and admin)
+  components/financial/  finance module
+  components/ui/         component base (shadcn/ui)
+  data/, lib/, hooks/    business rules, utilities and hooks
+  integrations/supabase/ Supabase client and generated types
+supabase/                versioned schema and security policies (RLS)
 ```
 
-## Rodando localmente
+## Running locally
 
-Pré-requisitos: Node.js 18+ e um projeto [Supabase](https://supabase.com).
+Requirements: Node.js 18+ and a [Supabase](https://supabase.com) project.
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha com as credenciais do seu projeto Supabase
+cp .env.example .env.local   # fill in your Supabase project credentials
 npm run dev
 ```
 
-## Segurança
+## Security
 
-Controle de acesso aplicado via Row Level Security diretamente no banco de dados Postgres, não apenas no frontend.
+Access control is enforced with Row Level Security directly in the Postgres database, not only in the frontend.
 
-## Licença
+## License
 
-Distribuído sob a licença MIT. Veja [LICENSE](./LICENSE).
+Distributed under the MIT License. See [LICENSE](./LICENSE).
 
 ---
 
-Desenvolvido por **Eduardo Kevin** — [GitHub](https://github.com/oeduardokevin)
+Built by **Eduardo Kevin** (oeduardokvn) · [Portfolio](https://oeduardokvn.vercel.app) · [GitHub](https://github.com/oeduardokevin) · [LinkedIn](https://www.linkedin.com/in/eduardo-kevin/)
