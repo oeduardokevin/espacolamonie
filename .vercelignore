@@ -1,0 +1,12 @@
+# Pastas que NAO precisam ir para o deploy (envio mais rapido).
+# ATENCAO: usar barra inicial para ancorar na RAIZ do projeto.
+# Sem a barra, "supabase/" casaria tambem com src/integrations/supabase/
+# e quebraria o build.
+/migration/
+/backup-origem/
+/dist/
+
+# Sobras de ferramentas locais: 80 MB que iam junto em todo deploy.
+/.codex-preview/
+/_build-check.tgz
+/PROMPT-CODEX-DEPLOY.md

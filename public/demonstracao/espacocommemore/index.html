@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espaço Commemore · Reserve sua data</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4B0F11">
+<meta name="description" content="Veja as datas livres, o valor na hora e reserve o Espaço Commemore em poucos toques.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Espaço Commemore · Reserve sua data online">
+<meta property="og:description" content="Demonstração do site de reservas: agenda ao vivo, valor na hora, contrato e assinatura pelo celular.">
+<meta property="og:image" content="https://espacolamonie.com.br/demonstracao/espacocommemore/og.jpg">
+<meta property="og:url" content="https://espacolamonie.com.br/demonstracao/espacocommemore">
+<link rel="icon" href="/demonstracao/espacocommemore/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#4B0F11; --wine2:#6E1B1E; --wine-soft:#F6ECEA;
+  --blush:#E3D6D0; --blush2:#EFE6E1;
+  --leaf:#1E7A45; --leaf-soft:#E7F3EA;
+  --bg:#FBF8F6; --white:#FFFFFF; --ink:#1F1414; --muted:#6F6262; --faint:#A39595;
+  --line:#EADFDA; --busy:#C4392F; --busy-soft:#FBEAE8;
+  --serif:'Bodoni Moda', 'Didot', Georgia, serif;
+  --sans:'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--wine2);outline-offset:2px;border-radius:8px}
+img{display:block;max-width:100%}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 120px}
+.demo{background:var(--wine);color:#F3E6E2;font-size:12px;letter-spacing:.02em;text-align:center;padding:7px 12px}
+.demo b{color:#fff;font-weight:600}
+.top{position:sticky;top:0;z-index:30;background:rgba(251,248,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:520px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top img{height:44px;width:auto}
+.top .wa{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--wine);border:1.5px solid var(--blush);border-radius:999px;padding:8px 13px;background:#fff}
+.stepper{display:flex;gap:6px;padding:14px 0 4px}
+.stepper i{flex:1;height:4px;border-radius:4px;background:var(--blush2)}
+.stepper i.on{background:var(--wine)}
+h1,h2,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.h1{font-size:30px;line-height:1.12;color:var(--wine);margin-top:14px}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;margin-top:8px}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--wine2);font-weight:600}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 1px 3px rgba(75,15,17,.04)}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.ic{width:18px;height:18px;flex:none}
+.view{animation:in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}*{transition:none!important}}
+
+/* Hero */
+.hero{position:relative;border-radius:22px;overflow:hidden;margin-top:14px;aspect-ratio:16/10;background:#2a0a0b}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(30,6,7,.82));color:#fff}
+.hero .cap b{font-family:var(--serif);font-weight:500;font-size:21px;display:block}
+.hero .cap span{font-size:13px;opacity:.9}
+.hero .pill{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--wine);font-size:12px;font-weight:600;border-radius:999px;padding:6px 11px;display:flex;gap:6px;align-items:center}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.trust b{display:block;font-family:var(--serif);font-size:19px;color:var(--wine);font-weight:600}
+.trust span{font-size:11.5px;color:var(--muted)}
+
+/* Radar */
+.next{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--blush);border-radius:18px;padding:12px 12px 12px 12px;margin-top:18px;width:100%;text-align:left}
+.leaf{width:54px;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-align:center;background:#fff}
+.leaf small{display:block;background:var(--wine);color:#fff;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 0;font-weight:600}
+.leaf b{display:block;font-family:var(--serif);font-size:24px;color:var(--wine);padding:3px 0 4px;font-weight:600}
+.next .t small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);font-weight:600}
+.next .t div{font-size:15.5px;font-weight:600;margin-top:2px}
+.next .go{margin-left:auto;background:var(--wine);color:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;flex:none}
+.months{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.months::-webkit-scrollbar{display:none}
+.mp{flex:none;scroll-snap-align:start;min-width:74px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:8px 10px;text-align:center}
+.mp b{display:block;font-size:14px;font-weight:600;text-transform:capitalize}
+.mp span{font-size:11.5px;font-weight:600;color:var(--leaf)}
+.mp span.low{color:#A0681A}
+.mp span.out{color:var(--busy)}
+.mp.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.mp.on span{color:#F3D9D4}
+
+/* Calendar */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-h b{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--wine)}
+.nav{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff}
+.nav:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{font-size:11.5px;color:var(--faint);text-align:center;font-weight:600;padding-bottom:4px}
+.d{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:15px;font-weight:500;position:relative}
+.d.free{background:var(--leaf-soft);color:var(--leaf);font-weight:600}
+.d.free:hover{background:#d5ebdb}
+.d.busy{background:var(--busy-soft);color:#C98E88;text-decoration:line-through}
+.d.past{color:#CFC5C2}
+.d.sel{background:var(--wine);color:#fff}
+.legend{display:flex;gap:16px;justify-content:center;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.soldline{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--busy-soft);color:#8E2A22;border-radius:12px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.soldline button{font-weight:600;color:var(--wine);font-size:13px}
+
+/* Choice cards */
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px;transition:border-color .15s, box-shadow .15s}
+.opt.on{border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-soft)}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--blush);flex:none;margin-top:2px;display:grid;place-items:center}
+.opt.on .radio{border-color:var(--wine)}
+.opt.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--wine)}
+.opt b{font-size:16px;font-weight:600;display:block}
+.opt p{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.cap-tag{display:inline-flex;gap:5px;align-items:center;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--wine2);background:var(--wine-soft);border-radius:999px;padding:4px 10px}
+
+/* Bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.bar-in{max-width:520px;margin:0 auto;display:flex;gap:10px}
+.btn{height:52px;border-radius:15px;font-size:15.5px;font-weight:600;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--wine);color:#fff;flex:1}
+.btn.pri:disabled{background:#D9CCC8;color:#fff;cursor:default}
+.btn.ghost{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn.leaf{background:var(--leaf);color:#fff;flex:1}
+
+/* Date chip */
+.datechip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px;font-size:14px}
+.datechip b{font-weight:600}
+.datechip button{margin-left:auto;font-size:13px;font-weight:600;color:var(--wine2)}
+
+/* Photos */
+.strip{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;border-radius:18px;overflow:hidden;height:250px;margin-top:14px;position:relative}
+.strip button{padding:0;overflow:hidden;background:#eee}
+.strip button:first-child{grid-row:span 2}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.strip button:hover img{transform:scale(1.04)}
+.strip .all{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.95);color:var(--wine);font-weight:600;font-size:13px;border-radius:999px;padding:8px 13px;display:flex;gap:6px;align-items:center}
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.inc div{display:flex;gap:9px;align-items:center;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 11px;line-height:1.3}
+.inc svg{color:var(--wine2)}
+.list{margin-top:10px}
+.list li{list-style:none;display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.4}
+.list li:last-child{border:0}
+.list svg{color:var(--leaf);margin-top:1px}
+.link{color:var(--wine2);font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.stay{display:flex;gap:14px;align-items:stretch;overflow:hidden;padding:0}
+.stay img{width:120px;object-fit:cover;flex:none}
+.stay .t{padding:14px 14px 14px 0}
+.map{border:0;width:100%;height:190px;border-radius:14px;margin-top:12px;background:#eee}
+
+/* Quote */
+.price{font-family:var(--serif);font-size:44px;color:var(--wine);font-weight:600;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.split div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.split small{font-size:12px;color:var(--muted);display:block}
+.split b{font-size:16px;font-variant-numeric:tabular-nums}
+.toggle{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px dashed var(--blush);border-radius:16px;padding:14px;margin-top:12px}
+.toggle.on{border-style:solid;border-color:var(--leaf);background:var(--leaf-soft)}
+.sw{width:44px;height:26px;border-radius:999px;background:#D9CCC8;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.toggle.on .sw{background:var(--leaf)}
+.toggle.on .sw::after{transform:translateX(18px)}
+.toggle b{font-size:14.5px;font-weight:600;display:block}
+.toggle p{font-size:13px;color:var(--muted);margin-top:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 10px}
+.badge.ok{background:var(--leaf-soft);color:var(--leaf)}
+.action{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:15px;margin-top:10px}
+.action.hl{border-color:var(--wine);background:linear-gradient(180deg,#fff, var(--wine-soft))}
+.action .bub{width:44px;height:44px;border-radius:13px;background:var(--wine-soft);color:var(--wine);display:grid;place-items:center;flex:none}
+.action.hl .bub{background:var(--wine);color:#fff}
+.action b{font-size:15.5px;font-weight:600;display:block}
+.action p{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.action .arr{margin-left:auto;color:var(--faint)}
+
+/* Forms */
+label.f{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+.in{width:100%;height:50px;border-radius:13px;border:1.5px solid var(--line);padding:0 14px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+.in:focus{border-color:var(--wine2)}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.times button{height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.times button.on{border-color:var(--wine);background:var(--wine);color:#fff}
+.lock{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:12px}
+.sum{display:grid;gap:8px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px}
+.sum span{color:var(--muted)}
+.sum b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.sum hr{border:0;border-top:1px dashed var(--line)}
+
+/* Contract */
+.doc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;max-height:250px;overflow:auto;font-size:13.5px;line-height:1.6;color:#3a2e2e}
+.doc h3{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--wine);text-align:center;margin-bottom:8px}
+.doc p{margin-top:8px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;padding:10px 0;width:100%;text-align:left}
+.box{width:22px;height:22px;border:2px solid var(--blush);border-radius:7px;flex:none;display:grid;place-items:center;color:#fff}
+.check.on .box{background:var(--wine);border-color:var(--wine)}
+.sig{width:100%;height:150px;border:1.5px dashed var(--blush);border-radius:14px;background:#fff;touch-action:none;display:block}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay button{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px;text-align:left}
+.pay button.on{border-color:var(--wine);box-shadow:0 0 0 3px var(--wine-soft)}
+.pay b{display:block;font-size:14.5px}
+.pay small{font-size:12px;color:var(--muted)}
+
+/* Success + CRM */
+.ok-ic{width:72px;height:72px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;margin:26px auto 0;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.crm{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:14px}
+.crm-h{background:var(--wine);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.crm-h b{font-family:var(--serif);font-weight:500;font-size:17px}
+.crm-h small{font-size:12px;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.kpis div{padding:12px;border-right:1px solid var(--line)}
+.kpis div:last-child{border:0}
+.kpis small{font-size:11px;color:var(--muted);display:block}
+.kpis b{font-size:16px;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;color:var(--muted);flex:none}
+.tabs button.on{background:var(--wine-soft);color:var(--wine)}
+.crm-body{padding:12px}
+.item{display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .dt{width:44px;text-align:center;flex:none}
+.item .dt b{display:block;font-size:18px;color:var(--wine);font-family:var(--serif);font-weight:600}
+.item .dt small{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.item .t{flex:1;min-width:0}
+.item .t b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .t small{font-size:12px;color:var(--muted)}
+.st{font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 9px;flex:none}
+.st.new{background:#FFF3D6;color:#8A5A00}
+.st.paid{background:var(--leaf-soft);color:var(--leaf)}
+.st.pend{background:var(--wine-soft);color:var(--wine2)}
+.item.fresh{background:#FFFBF0;border-radius:12px;animation:glow 2.2s ease 2}
+@keyframes glow{50%{background:#FFF0C7}}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.4;color:var(--muted)}
+.feat b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+.feat svg{color:var(--wine2);margin-bottom:6px}
+
+/* Viewer */
+.viewer{position:fixed;inset:0;z-index:80;background:rgba(18,4,5,.96);display:flex;flex-direction:column}
+.viewer .vh{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:14px 16px;font-size:14px}
+.viewer .vi{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.viewer .vi img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer .vn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.viewer .vc{color:#E9DAD5;text-align:center;padding:12px 16px calc(18px + env(safe-area-inset-bottom));font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.thumbs button{aspect-ratio:1;overflow:hidden;border-radius:12px;padding:0}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:90;max-width:90vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;font-size:12px;color:var(--faint);margin-top:34px;line-height:1.6}
+.foot a{color:var(--wine2)}
+.skel{height:64px;border-radius:14px;background:linear-gradient(90deg,#f1e9e6,#f8f3f1,#f1e9e6);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (min-width:700px){.h1{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demonstração</b> · datas e valores ilustrativos</div>
+<header class="top"><div class="top-in">
+  <button id="home" aria-label="Início"><img src="/demonstracao/espacocommemore/logo.png" alt="Espaço Commemore — Festas e Eventos"></button>
+  <button class="wa" data-act="wa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp</button>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="bar" id="bar" hidden><div class="bar-in" id="barIn"></div></div>
+<div class="toast" id="toast"></div>
+<div id="layer"></div>
+
+<script>
+(() => {
+/* ---------------- Dados do espaço (troque aqui) ---------------- */
+const BASE = "/demonstracao/espacocommemore";
+const VENUE = {
+  name: "Espaço Commemore",
+  address: "Rua Francisco de Paula Diniz, 144, São Pedro, Ribeirão das Neves – MG",
+  wazeNote: "No Waze, marque a opção de bairro Centro.",
+  instagram: "https://www.instagram.com/espacocommemore",
+  maps: "https://www.google.com/maps/search/?api=1&query=Rua+Francisco+de+Paula+Diniz+144+Ribeir%C3%A3o+das+Neves+MG",
+  embed: "https://www.google.com/maps?q=Rua+Francisco+de+Paula+Diniz,+144,+Ribeir%C3%A3o+das+Neves,+MG&output=embed",
+};
+const CAP = { geral: 120, casamento: 130 };
+// Valores ilustrativos — na versão final cada espaço define os seus.
+const PRICE = { semana: 750, sexta: 1100, fds: 1600, casamentoExtra: 400, diaria2: 900 };
+const DEPOSIT = 0.5;
+const TIMES = ["08h às 20h", "09h às 21h", "10h às 22h", "11h às 23h"];
+const PHOTOS = [
+  ["00.jpg","Área coberta com piscina à noite"],["01.jpg","Bar e área de apoio"],
+  ["02.jpg","Piscina iluminada e acesso aos quartos"],["03.jpg","Cozinha com fogão industrial"],
+  ["04.jpg","Piscina adulto e infantil com mesas"],["05.jpg","Cozinha e churrasqueira"],
+  ["06.jpg","Salão coberto com pergolado"],["07.jpg","Área externa e piscinas"],
+  ["08.jpg","Varal de luzes sobre a área externa"],["09.jpg","Bancada do bar"],
+  ["10.jpg","Piscina com iluminação noturna"],["11.jpg","Salão com jardim vertical"],
+  ["12.jpg","Área externa à noite"],["13.jpg","Corredor dos quartos — 2º andar"],
+  ["14.jpg","Quarto com cama box casal e solteiro"],["15.jpg","Salão coberto"],
+];
+const STRIP = [4, 10, 6];
+const INCLUDES = [
+  "Freezer e geladeira",
+  "Fogão industrial de baixa pressão com gás incluso",
+  "Churrasqueira com exaustor",
+  "Jogo de sofá e 5 pufs",
+  "Gerador de energia para queda da CEMIG",
+  "Piscina adulto e infantil",
+  "5 jogos de mesa com 4 cadeiras",
+  "Mesa para bolo e mesa para servir",
+  "Limpeza do espaço",
+];
+const HIGHLIGHTS = [["waves","Piscina adulto e infantil"],["flame","Churrasqueira com exaustor"],["bolt","Gerador de energia"],["bed","6 quartos no 2º andar"]];
+
+/* ---------------- Ícones ---------------- */
+const P = {
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  bed:'<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+  waves:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', sign:'<path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8.5L20 7.5V9"/><path d="M14 2v6h6M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>', heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  party:'<path d="M5.8 11.3 2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  chart:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  insta:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/>',
+};
+const ic = (n, s = 18) => `<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* ---------------- Datas ---------------- */
+const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const MCURTO = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const WD = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+const TODAY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+const END = "2027-12-31";
+const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const dow = (s) => parse(s).getDay();
+const longDate = (s) => { const d = parse(s); return `${WD[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}`; };
+const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const money = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const isNobre = (s) => [0, 5, 6].includes(dow(s));
+
+// Agenda ilustrativa: fins de semana próximos quase cheios, abrindo com o tempo.
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
+const BUSY = new Set();
+(() => {
+  const t = parse(TODAY);
+  for (let i = 0; i < 420; i++) {
+    const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+    const s = iso(d.getFullYear(), d.getMonth(), d.getDate());
+    const monthsAhead = (d.getFullYear() - t.getFullYear()) * 12 + d.getMonth() - t.getMonth();
+    const wk = [0, 5, 6].includes(d.getDay());
+    const p = wk ? [0.9, 0.78, 0.62, 0.5, 0.42, 0.35][Math.min(monthsAhead, 5)] : 0.07;
+    if (hash(s) < p) BUSY.add(s);
+  }
+})();
+const status = (s) => s < TODAY || s > END ? "past" : BUSY.has(s) ? "busy" : "free";
+
+/* ---------------- Estado ---------------- */
+const S = {
+  step: "agenda", date: null, type: null, stay: false,
+  vy: Number(TODAY.slice(0, 4)), vm: Number(TODAY.slice(5, 7)) - 1,
+  form: { nome: "", cpf: "", tel: "", email: "", hora: "" },
+  terms: [false, false, false], pay: "pix", signed: false, crmTab: "agenda",
+};
+const STEPS = ["agenda", "event", "space", "quote", "reserve", "contract", "done"];
+
+function quote() {
+  if (!S.date) return null;
+  const d = dow(S.date);
+  let base = d === 5 ? PRICE.sexta : (d === 0 || d === 6) ? PRICE.fds : PRICE.semana;
+  const wedding = S.type === "casamento" ? PRICE.casamentoExtra : 0;
+  const stay = S.stay ? PRICE.diaria2 : 0;
+  const total = base + wedding + stay;
+  const deposit = Math.round(total * DEPOSIT);
+  return { base, wedding, stay, total, deposit, rest: total - deposit,
+    label: d === 5 ? "Sexta-feira" : (d === 0 || d === 6) ? "Fim de semana" : "Segunda a quinta" };
+}
+
+/* ---------------- Render ---------------- */
+const app = document.getElementById("app");
+const bar = document.getElementById("bar"), barIn = document.getElementById("barIn");
+function go(step, push = true) {
+  S.step = step;
+  if (push) history.pushState({ step }, "", location.pathname);
+  render(); window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+window.addEventListener("popstate", (e) => { S.step = (e.state && e.state.step) || "agenda"; render(); window.scrollTo(0, 0); });
+history.replaceState({ step: "agenda" }, "", location.pathname);
+
+function stepper() {
+  const n = Math.min(STEPS.indexOf(S.step), 5);
+  return `<div class="stepper" aria-label="Etapa ${n + 1} de 6">${[0,1,2,3,4,5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`;
+}
+function setBar(html) { if (!html) { bar.hidden = true; barIn.innerHTML = ""; return; } bar.hidden = false; barIn.innerHTML = html; }
+function dateChip() {
+  return `<div class="datechip">${ic("cal")}<span><b>${cap1(longDate(S.date))}</b>${S.type ? ` · ${S.type === "casamento" ? "Casamento" : "Evento"}` : ""}</span><button data-act="changeDate">Trocar</button></div>`;
+}
+
+function render() {
+  const v = VIEWS[S.step]();
+  app.innerHTML = `<div class="view">${v}</div>`;
+  AFTER[S.step] && AFTER[S.step]();
+}
+
+/* ---- Agenda ---- */
+function monthStats(y, m) {
+  const days = new Date(y, m + 1, 0).getDate(); let free = 0, total = 0;
+  for (let d = 1; d <= days; d++) { const s = iso(y, m, d); if (s < TODAY || s > END || !isNobre(s)) continue; total++; if (!BUSY.has(s)) free++; }
+  return { free, total };
+}
+function nextFree() {
+  const t = parse(TODAY);
+  for (let i = 0; i < 400; i++) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i); const s = iso(d.getFullYear(), d.getMonth(), d.getDate()); if (isNobre(s) && status(s) === "free") return s; }
+  return null;
+}
+const VIEWS = {};
+const AFTER = {};
+VIEWS.agenda = () => {
+  const nf = nextFree();
+  const ty = Number(TODAY.slice(0, 4)), tm = Number(TODAY.slice(5, 7)) - 1;
+  let pills = "";
+  for (let i = 0; i < 8; i++) {
+    const y = ty + Math.floor((tm + i) / 12), m = (tm + i) % 12;
+    const st = monthStats(y, m);
+    const lbl = st.free === 0 ? `<span class="out">esgotado</span>` : `<span class="${st.free <= 2 ? "low" : ""}">${st.free} ${st.free === 1 ? "livre" : "livres"}</span>`;
+    pills += `<button class="mp ${y === S.vy && m === S.vm ? "on" : ""}" data-month="${y}-${m}"><b>${MCURTO[m]}${y !== ty ? " " + String(y).slice(2) : ""}</b>${lbl}</button>`;
+  }
+  // calendário
+  const first = new Date(S.vy, S.vm, 1).getDay(), days = new Date(S.vy, S.vm + 1, 0).getDate();
+  let cells = ["D","S","T","Q","Q","S","S"].map(w => `<div class="wd">${w}</div>`).join("");
+  for (let i = 0; i < first; i++) cells += "<div></div>";
+  for (let d = 1; d <= days; d++) {
+    const s = iso(S.vy, S.vm, d), st = status(s);
+    const cls = `d ${st}${S.date === s ? " sel" : ""}`;
+    cells += st === "free" ? `<button class="${cls}" data-date="${s}" aria-label="${longDate(s)}, livre">${d}</button>` : `<div class="${cls}" aria-label="${longDate(s)}, ${st === "busy" ? "reservado" : "indisponível"}">${d}</div>`;
+  }
+  const canPrev = S.vy > ty || S.vm > tm;
+  const canNext = iso(S.vy, S.vm, 1) < "2027-12-01";
+  const ms = monthStats(S.vy, S.vm);
+  let sold = "";
+  if (ms.total > 0 && ms.free === 0) {
+    const nm = S.vm === 11 ? 0 : S.vm + 1;
+    sold = `<div class="soldline"><span>Fins de semana de ${MONTHS[S.vm]} esgotados</span><button data-act="next">Ver ${MONTHS[nm]} →</button></div>`;
+  }
+  setBar("");
+  return `
+    ${stepper()}
+    <div class="hero"><img src="${BASE}/fotos/10.jpg" alt="Piscina iluminada do Espaço Commemore à noite"><span class="pill">${ic("pin", 14)} Ribeirão das Neves – MG</span>
+      <div class="cap"><b>Sua festa com piscina, área coberta e hospedagem</b><span>Escolha a data e veja o valor na hora</span></div></div>
+    <div class="trust"><div><b>${CAP.casamento}</b><span>convidados</span></div><div><b>6</b><span>quartos</span></div><div><b>2</b><span>piscinas</span></div></div>
+    <h1 class="h1 mt24">Escolha a data da sua festa</h1>
+    <p class="sub">Toque numa data livre para ver o valor na hora.</p>
+    ${nf ? `<button class="next" data-date="${nf}" data-origin="radar"><div class="leaf"><small>${MCURTO[parse(nf).getMonth()]}</small><b>${parse(nf).getDate()}</b></div><div class="t"><small>Próxima data livre</small><div>${cap1(longDate(nf))}</div></div><span class="go">Quero</span></button>` : ""}
+    <div class="months" id="months">${pills}</div>
+    <div class="card mt12">
+      ${sold}
+      <div class="cal-h"><button class="nav" data-act="prev" ${canPrev ? "" : "disabled"} aria-label="Mês anterior">${ic("left")}</button><b>${cap1(MONTHS[S.vm])} ${S.vy}</b><button class="nav" data-act="next" ${canNext ? "" : "disabled"} aria-label="Próximo mês">${ic("right")}</button></div>
+      <div class="grid">${cells}</div>
+      <div class="legend"><span><i style="background:var(--leaf-soft);border:1px solid #bfe0c9"></i>Livre</span><span><i style="background:var(--busy-soft);border:1px solid #f1c9c4"></i>Reservado</span></div>
+    </div>
+    <p class="foot">Espaço Commemore · Festas e Eventos<br>${VENUE.address}</p>`;
+};
+AFTER.agenda = () => { const on = document.querySelector(".mp.on"); on && on.scrollIntoView({ inline: "center", block: "nearest" }); };
+
+/* ---- Evento ---- */
+VIEWS.event = () => {
+  setBar(`<button class="btn ghost" data-act="back">${ic("left")}</button><button class="btn pri" data-act="toSpace" ${S.type ? "" : "disabled"}>${S.type ? "Continuar" : "Escolha o tipo de evento"}</button>`);
+  const opt = (k, t, p) => `<button class="opt ${S.type === k ? "on" : ""}" data-type="${k}" role="radio" aria-checked="${S.type === k}"><span class="radio"></span><span><b>${t}</b><p>${p}</p><span class="cap-tag">${ic("users", 14)} até ${CAP[k]} convidados</span></span></button>`;
+  return `${stepper()}${dateChip()}
+    <h1 class="h1">Sobre o seu evento</h1>
+    <p class="sub">O valor só muda para casamento. A quantidade de convidados já vem no máximo da data.</p>
+    <div role="radiogroup" class="mt8">
+      ${opt("geral", "Eventos em geral", "Aniversários, chás, confraternizações e outras festas")}
+      ${opt("casamento", "Casamento ou recepção de casamento", "Cerimônia e/ou festa de casamento")}
+    </div>`;
+};
+
+/* ---- Espaço ---- */
+VIEWS.space = () => {
+  setBar(`<button class="btn ghost" data-act="back">${ic("left")}</button><button class="btn pri" data-act="toQuote">Ver o valor ${ic("arrow")}</button>`);
+  return `${stepper()}${dateChip()}
+    <h1 class="h1">Conheça o espaço</h1>
+    <p class="sub">Tudo isso fica só para você no dia da festa.</p>
+    <div class="strip">${STRIP.map(i => `<button data-photo="${i}" aria-label="${PHOTOS[i][1]}"><img src="${BASE}/fotos/${PHOTOS[i][0]}" alt="${PHOTOS[i][1]}" loading="lazy"></button>`).join("")}
+      <button class="all" data-act="gallery">${ic("img", 15)} Ver as ${PHOTOS.length} fotos</button></div>
+    <div class="inc">${HIGHLIGHTS.map(([i, t]) => `<div>${ic(i)}${t}</div>`).join("")}</div>
+    <div class="card mt16"><div class="eyebrow">O que está incluso</div>
+      <ul class="list">${INCLUDES.map(t => `<li>${ic("check", 16)}${t}</li>`).join("")}</ul></div>
+    <div class="card stay mt12"><img src="${BASE}/fotos/14.jpg" alt="Quarto com camas box" loading="lazy"><div class="t"><div class="eyebrow">Hospedagem</div>
+      <p style="font-size:14px;line-height:1.5;margin-top:6px">No 2º andar: <b>6 quartos</b> com 1 cama box casal e 1 de solteiro, <b>1 suíte</b> e mais <b>2 banheiros</b> com chuveiro.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Disponível na opção de 2 ou mais dias.</p></div></div>
+    <div class="card mt12"><div class="eyebrow">Localização</div>
+      <p style="font-size:14px;line-height:1.5;margin-top:6px">${VENUE.address}</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">${VENUE.wazeNote}</p>
+      <iframe class="map" loading="lazy" src="${VENUE.embed}" title="Mapa do Espaço Commemore" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="row mt12" style="gap:16px"><a class="link" href="${VENUE.maps}" target="_blank" rel="noopener">${ic("pin", 16)} Abrir no mapa</a><a class="link" href="${VENUE.instagram}" target="_blank" rel="noopener">${ic("insta", 16)} Instagram</a></div></div>`;
+};
+
+/* ---- Valor ---- */
+VIEWS.quote = () => {
+  const q = quote();
+  setBar("");
+  return `${stepper()}${dateChip()}
+    <div class="card mt16">
+      <div class="row between"><span class="eyebrow">${q.label}${S.type === "casamento" ? " · Casamento" : ""}</span><span class="badge ok">${ic("check", 14)} Data livre</span></div>
+      <div class="price">${money(q.total)}</div>
+      <p class="sub" style="margin-top:2px">Até ${CAP[S.type]} convidados · 12h de uso${S.stay ? " + 2ª diária com hospedagem" : ""}</p>
+      <div class="split"><div><small>Sinal para garantir (50%)</small><b>${money(q.deposit)}</b></div><div><small>Restante até o evento</small><b>${money(q.rest)}</b></div></div>
+      <div class="row mt12" style="flex-wrap:wrap;gap:6px"><span class="badge ok">${ic("flame", 14)} Gás do fogão incluso</span><span class="badge ok">${ic("check", 14)} Limpeza inclusa</span></div>
+    </div>
+    <button class="toggle ${S.stay ? "on" : ""}" data-act="stay" role="switch" aria-checked="${S.stay}">
+      <span class="sw"></span><span><b>Quer emendar e dormir no espaço?</b><p>Adicione a 2ª diária com os 6 quartos e a suíte por + ${money(PRICE.diaria2)}</p></span></button>
+    <h2 class="serif mt24" style="font-size:21px;color:var(--wine)">Como você quer seguir?</h2>
+    <button class="action hl" data-act="toReserve"><span class="bub">${ic("sign", 20)}</span><span><b>Reservar esta data</b><p>Nada é cobrado agora: a data fica segurada por 24h enquanto você assina o contrato.</p></span><span class="arr">${ic("right")}</span></button>
+    <button class="action" data-act="visit"><span class="bub">${ic("eye", 20)}</span><span><b>Agendar uma visita</b><p>Escolha o dia e o horário para conhecer o espaço pessoalmente.</p></span><span class="arr">${ic("right")}</span></button>
+    <button class="action" data-act="wa"><span class="bub">${ic("msg", 20)}</span><span><b>Tirar dúvidas no WhatsApp</b><p>A mensagem já vai pronta com a data e o valor.</p></span><span class="arr">${ic("right")}</span></button>
+    <div class="row mt16"><button class="btn ghost" data-act="back" style="width:100%">${ic("left")} Voltar às fotos</button></div>`;
+};
+
+/* ---- Reservar ---- */
+VIEWS.reserve = () => {
+  const q = quote(), f = S.form;
+  const ok = f.nome.trim().length > 2 && f.tel.replace(/\D/g, "").length >= 10 && f.hora;
+  setBar(`<button class="btn ghost" data-act="back">${ic("left")}</button><button class="btn pri" data-act="toContract" ${ok ? "" : "disabled"}>Ir para o contrato ${ic("arrow")}</button>`);
+  return `${stepper()}
+    <h1 class="h1">Seus dados para o contrato</h1>
+    <p class="sub">Leva menos de 1 minuto. Nesta demonstração nada é enviado.</p>
+    <div class="card mt16 sum">
+      <div><span>Data</span><b>${cap1(longDate(S.date))}</b></div>
+      <div><span>Evento</span><b>${S.type === "casamento" ? "Casamento" : "Evento em geral"} · até ${CAP[S.type]}</b></div>
+      ${S.stay ? `<div><span>Hospedagem</span><b>2ª diária · 6 quartos</b></div>` : ""}
+      <hr><div><span>Total</span><b>${money(q.total)}</b></div><div><span>Sinal (50%)</span><b>${money(q.deposit)}</b></div>
+    </div>
+    <div class="lock">${ic("lock", 15)} Nada é cobrado agora. A data fica segurada por 24h para você assinar.</div>
+    <label class="f" for="nome">Nome completo</label><input class="in" id="nome" data-f="nome" autocomplete="name" value="${esc(f.nome)}" placeholder="Como vai no contrato">
+    <label class="f" for="tel">WhatsApp</label><input class="in" id="tel" data-f="tel" inputmode="tel" autocomplete="tel" value="${esc(f.tel)}" placeholder="(31) 9 0000-0000">
+    <label class="f" for="cpf">CPF</label><input class="in" id="cpf" data-f="cpf" inputmode="numeric" value="${esc(f.cpf)}" placeholder="000.000.000-00">
+    <label class="f" for="email">E-mail <span style="color:var(--faint);font-weight:500">(opcional)</span></label><input class="in" id="email" data-f="email" type="email" autocomplete="email" value="${esc(f.email)}" placeholder="voce@email.com">
+    <label class="f">Horário do evento (12h de uso)</label>
+    <div class="times">${TIMES.map(t => `<button class="${f.hora === t ? "on" : ""}" data-hora="${t}">${t}</button>`).join("")}</div>`;
+};
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function maskTel(v) { const d = v.replace(/\D/g, "").slice(0, 11); if (d.length <= 2) return d; if (d.length <= 7) return `(${d.slice(0,2)}) ${d.slice(2)}`; return `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; }
+function maskCpf(v) { const d = v.replace(/\D/g, "").slice(0, 11); return d.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2"); }
+
+/* ---- Contrato ---- */
+const TERMS = [
+  "Li o contrato e as regras de uso do espaço.",
+  "Entendo que a data só fica garantida após o pagamento do sinal.",
+  "Estou ciente do limite de convidados e do horário escolhido.",
+];
+VIEWS.contract = () => {
+  const q = quote(), f = S.form;
+  const ok = S.terms.every(Boolean) && S.signed;
+  setBar(`<button class="btn ghost" data-act="back">${ic("left")}</button><button class="btn leaf" data-act="finish" ${ok ? "" : "disabled"}>${ic("sign", 18)} Assinar e reservar</button>`);
+  return `${stepper()}
+    <h1 class="h1">Contrato e assinatura</h1>
+    <p class="sub">Tudo pelo celular, com validade da assinatura eletrônica.</p>
+    <div class="doc mt16"><h3>Contrato de locação de espaço para evento</h3>
+      <p><b>Contratante:</b> ${esc(f.nome)}${f.cpf ? `, CPF ${esc(f.cpf)}` : ""}.</p>
+      <p><b>Contratado:</b> ${VENUE.name}, ${VENUE.address}.</p>
+      <p><b>1. Objeto.</b> Locação do espaço em ${longDate(S.date)} de ${parse(S.date).getFullYear()}, das ${f.hora.replace(" às ", " às ")}, para ${S.type === "casamento" ? "casamento" : "evento"} com até ${CAP[S.type]} convidados${S.stay ? ", com 2ª diária e hospedagem nos quartos do 2º andar" : ""}.</p>
+      <p><b>2. Valor.</b> Total de ${money(q.total)}, com sinal de ${money(q.deposit)} na assinatura e ${money(q.rest)} até a data do evento. Gás do fogão industrial e limpeza inclusos.</p>
+      <p><b>3. Itens inclusos.</b> ${INCLUDES.join("; ")}.</p>
+      <p><b>4. Uso do espaço.</b> O contratante zela pelos itens e pela piscina durante o evento e devolve o espaço no horário combinado.</p>
+      <p style="color:var(--faint);font-size:12px;margin-top:14px">Modelo de demonstração — o contrato final usa as cláusulas do Espaço Commemore.</p>
+    </div>
+    <div class="mt12">${TERMS.map((t, i) => `<button class="check ${S.terms[i] ? "on" : ""}" data-term="${i}"><span class="box">${S.terms[i] ? ic("check", 14) : ""}</span>${t}</button>`).join("")}</div>
+    <label class="f">Assine com o dedo</label>
+    <canvas class="sig" id="sig" aria-label="Área para assinatura"></canvas>
+    <div class="row between mt8"><span style="font-size:12.5px;color:var(--muted)">${S.signed ? "Assinatura registrada" : "Desenhe sua assinatura acima"}</span><button class="link" data-act="clearSig" style="font-size:13px">Limpar</button></div>
+    <label class="f">Como prefere pagar o sinal de ${money(q.deposit)}?</label>
+    <div class="pay"><button class="${S.pay === "pix" ? "on" : ""}" data-pay="pix"><b>Pix</b><small>Chave aparece após assinar</small></button><button class="${S.pay === "card" ? "on" : ""}" data-pay="card"><b>Cartão</b><small>Link de pagamento</small></button></div>`;
+};
+let sigStrokes = [];
+AFTER.contract = () => {
+  const c = document.getElementById("sig"); const r = c.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+  c.width = r.width * dpr; c.height = r.height * dpr; const x = c.getContext("2d"); x.scale(dpr, dpr);
+  x.lineWidth = 2.4; x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = "#2a0a0b";
+  const redraw = () => { x.clearRect(0, 0, r.width, r.height); sigStrokes.forEach(s => { x.beginPath(); s.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.stroke(); }); };
+  redraw();
+  let cur = null;
+  const pt = (e) => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  c.addEventListener("pointerdown", (e) => { c.setPointerCapture(e.pointerId); cur = [pt(e)]; sigStrokes.push(cur); });
+  c.addEventListener("pointermove", (e) => { if (!cur) return; cur.push(pt(e)); redraw(); });
+  const end = () => { if (!cur) return; cur = null; const pts = sigStrokes.reduce((n, s) => n + s.length, 0);
+    if (pts > 12 && !S.signed) { S.signed = true; const y = scrollY; render(); scrollTo(0, y); } };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+};
+
+/* ---- Concluído + painel ---- */
+VIEWS.done = () => {
+  const q = quote(), f = S.form, d = parse(S.date);
+  setBar("");
+  const others = demoBookings();
+  const first = (f.nome.trim().split(" ")[0]) || "Cliente";
+  const mine = { s: S.date, nome: f.nome || "Cliente", tipo: S.type === "casamento" ? "Casamento" : "Evento", val: q.total, st: "new" };
+  const list = [...others, mine].sort((a, b) => a.s.localeCompare(b.s));
+  const row = (b) => { const bd = parse(b.s); return `<div class="item ${b === mine ? "fresh" : ""}"><div class="dt"><b>${bd.getDate()}</b><small>${MCURTO[bd.getMonth()]}</small></div><div class="t"><b>${esc(b.nome)}</b><small>${b.tipo} · ${money(b.val)}</small></div><span class="st ${b.st}">${b.st === "new" ? "Novo · assinado" : b.st === "paid" ? "Pago" : "Sinal pendente"}</span></div>`; };
+  const tabBody = {
+    agenda: list.slice(0, 6).map(row).join(""),
+    contratos: `<div class="item fresh"><div class="dt"><b>${d.getDate()}</b><small>${MCURTO[d.getMonth()]}</small></div><div class="t"><b>Contrato · ${esc(f.nome || "Cliente")}</b><small>Assinado agora pelo site · PDF gerado</small></div><span class="st new">Novo</span></div>` +
+      others.slice(0, 3).map(b => `<div class="item"><div class="dt"><b>${parse(b.s).getDate()}</b><small>${MCURTO[parse(b.s).getMonth()]}</small></div><div class="t"><b>Contrato · ${b.nome}</b><small>${b.tipo} · ${money(b.val)}</small></div><span class="st paid">Assinado</span></div>`).join(""),
+    financeiro: `<div class="sum" style="padding:6px 4px"><div><span>Sinal a receber (${esc(first)})</span><b>${money(q.deposit)}</b></div><div><span>Restante até o evento</span><b>${money(q.rest)}</b></div><hr><div><span>Recebido no mês</span><b>${money(4800)}</b></div><div><span>A receber nos próximos 90 dias</span><b>${money(12350 + q.rest)}</b></div></div>`,
+  };
+  return `
+    <div class="ok-ic">${ic("check", 36)}</div>
+    <h1 class="h1" style="text-align:center">Data reservada, ${esc(first)}!</h1>
+    <p class="sub" style="text-align:center">${cap1(longDate(S.date))} está segurada no seu nome. O contrato assinado chega no WhatsApp${S.pay === "pix" ? " com a chave Pix do sinal" : " com o link de pagamento"}.</p>
+    <div class="card mt20 sum"><div><span>Total</span><b>${money(q.total)}</b></div><div><span>Sinal (${S.pay === "pix" ? "Pix" : "cartão"})</span><b>${money(q.deposit)}</b></div><div><span>Horário</span><b>${f.hora}</b></div></div>
+
+    <div class="mt24" style="border-top:1px solid var(--line);padding-top:22px">
+      <div class="eyebrow">Do outro lado</div>
+      <h2 class="serif" style="font-size:24px;color:var(--wine);margin-top:4px">É assim que a reserva chega no seu painel</h2>
+      <p class="sub">Sem anotar nada: agenda, contrato e financeiro se atualizam sozinhos.</p>
+      <div class="crm">
+        <div class="crm-h"><div><b>Painel Commemore</b><br><small>Atualizado agora</small></div>${ic("bell", 20)}</div>
+        <div class="kpis"><div><small>Reservas no mês</small><b>${others.filter(b => b.s.slice(0, 7) === TODAY.slice(0, 7)).length + 1}</b></div><div><small>Visitas do site</small><b>418</b></div><div><small>Conversão</small><b>7,4%</b></div></div>
+        <div class="tabs">${[["agenda","Agenda"],["contratos","Contratos"],["financeiro","Financeiro"]].map(([k, t]) => `<button class="${S.crmTab === k ? "on" : ""}" data-tab="${k}">${t}</button>`).join("")}</div>
+        <div class="crm-body">${tabBody[S.crmTab]}</div>
+      </div>
+      <div class="feat">
+        <div>${ic("cal", 20)}<b>Agenda ao vivo</b>Data reservada some do site na hora, sem risco de duas festas no mesmo dia.</div>
+        <div>${ic("sign", 20)}<b>Contrato automático</b>Gerado com os dados do cliente e assinado pelo celular.</div>
+        <div>${ic("money", 20)}<b>Financeiro</b>Sinal, restante e recebimentos do mês num lugar só.</div>
+        <div>${ic("chart", 20)}<b>Métricas do site</b>Veja em que etapa os clientes param e o que melhorar.</div>
+      </div>
+    </div>
+    <button class="btn pri mt20" style="width:100%" data-act="restart">Fazer outra simulação</button>
+    <p class="foot">Demonstração criada para o Espaço Commemore.<br>Datas, valores e reservas são ilustrativos.</p>`;
+};
+function demoBookings() {
+  const names = ["Ana Paula Ribeiro", "Marcos e Juliana", "Família Andrade", "Débora Lima", "Rafael Costa", "Patrícia Souza", "Igreja Vida Nova", "Luciana Martins"];
+  const out = []; let i = 0;
+  for (const s of [...BUSY].sort()) { if (!isNobre(s) || s < TODAY) continue; const d = dow(s); out.push({ s, nome: names[i % names.length], tipo: i % 4 === 1 ? "Casamento" : "Aniversário", val: (d === 5 ? PRICE.sexta : PRICE.fds) + (i % 4 === 1 ? PRICE.casamentoExtra : 0), st: i % 3 === 0 ? "pend" : "paid" }); if (++i >= 8) break; }
+  return out;
+}
+
+/* ---------------- Galeria ---------------- */
+const layer = document.getElementById("layer");
+function openViewer(i) {
+  let idx = i;
+  const draw = () => {
+    layer.innerHTML = `<div class="viewer" role="dialog" aria-modal="true" aria-label="Fotos do espaço">
+      <div class="vh"><span>${idx + 1} / ${PHOTOS.length}</span><button data-v="close" aria-label="Fechar" style="color:#fff">${ic("x", 24)}</button></div>
+      <div class="vi"><img src="${BASE}/fotos/${PHOTOS[idx][0]}" alt="${PHOTOS[idx][1]}">
+        <button class="vn" style="left:10px" data-v="prev" aria-label="Anterior">${ic("left", 22)}</button>
+        <button class="vn" style="right:10px" data-v="next" aria-label="Próxima">${ic("right", 22)}</button></div>
+      <div class="vc">${PHOTOS[idx][1]}</div></div>`;
+  };
+  draw(); document.body.style.overflow = "hidden";
+  const close = () => { layer.innerHTML = ""; document.body.style.overflow = ""; document.removeEventListener("keydown", key); };
+  const key = (e) => { if (e.key === "Escape") close(); if (e.key === "ArrowRight") { idx = (idx + 1) % PHOTOS.length; draw(); } if (e.key === "ArrowLeft") { idx = (idx - 1 + PHOTOS.length) % PHOTOS.length; draw(); } };
+  document.addEventListener("keydown", key);
+  layer.onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) { if (e.target.classList.contains("vi")) close(); return; } const v = b.dataset.v;
+    if (v === "close") close(); if (v === "next") { idx = (idx + 1) % PHOTOS.length; draw(); } if (v === "prev") { idx = (idx - 1 + PHOTOS.length) % PHOTOS.length; draw(); } };
+  let sx = null;
+  layer.ontouchstart = (e) => { sx = e.touches[0].clientX; };
+  layer.ontouchend = (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) { idx = (idx + (dx < 0 ? 1 : -1) + PHOTOS.length) % PHOTOS.length; draw(); } };
+}
+function openGrid() {
+  layer.innerHTML = `<div class="viewer" role="dialog" aria-modal="true" aria-label="Todas as fotos" style="background:var(--bg);overflow:auto">
+    <div class="wrap" style="padding-bottom:40px"><div class="row between" style="padding:16px 0 4px"><h2 class="serif" style="font-size:22px;color:var(--wine)">${PHOTOS.length} fotos do espaço</h2><button data-g="close" aria-label="Fechar">${ic("x", 24)}</button></div>
+    <div class="thumbs">${PHOTOS.map((p, i) => `<button data-g="${i}" aria-label="${p[1]}"><img src="${BASE}/fotos/${p[0]}" alt="${p[1]}" loading="lazy"></button>`).join("")}</div></div></div>`;
+  document.body.style.overflow = "hidden";
+  layer.onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; if (b.dataset.g === "close") { layer.innerHTML = ""; document.body.style.overflow = ""; return; } openViewer(Number(b.dataset.g)); };
+}
+
+/* ---------------- Toast ---------------- */
+let tt; function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+
+/* ---------------- Eventos ---------------- */
+function pickDate(s) {
+  S.date = s; const [y, m] = s.split("-").map(Number); S.vy = y; S.vm = m - 1;
+  go("event");
+}
+function shiftMonth(n) {
+  let m = S.vm + n, y = S.vy; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+  const ty = Number(TODAY.slice(0, 4)), tm = Number(TODAY.slice(5, 7)) - 1;
+  if (y < ty || (y === ty && m < tm) || iso(y, m, 1) > END) return;
+  S.vy = y; S.vm = m; render();
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, [data-date]"); if (!t || layer.contains(t)) return;
+  const ds = t.dataset;
+  if (ds.date) return pickDate(ds.date);
+  if (ds.month) { const [y, m] = ds.month.split("-").map(Number); S.vy = y; S.vm = m; return render(); }
+  if (ds.type) { S.type = ds.type; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (ds.photo) return openViewer(Number(ds.photo));
+  if (ds.hora) { S.form.hora = ds.hora; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (ds.term) { S.terms[ds.term] = !S.terms[ds.term]; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (ds.pay) { S.pay = ds.pay; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (ds.tab) { S.crmTab = ds.tab; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (t.id === "home") { S.date = null; S.type = null; return go("agenda"); }
+  switch (ds.act) {
+    case "prev": return shiftMonth(-1);
+    case "next": return shiftMonth(1);
+    case "back": return history.back();
+    case "changeDate": return go("agenda");
+    case "toSpace": return S.type && go("space");
+    case "toQuote": return go("quote");
+    case "toReserve": return go("reserve");
+    case "toContract": return go("contract");
+    case "gallery": return openGrid();
+    case "stay": { S.stay = !S.stay; const y = scrollY; render(); scrollTo(0, y); return; }
+    case "visit": return toast("Na versão final, abre a agenda de visitas do espaço.");
+    case "wa": return toast("Na versão final, abre o WhatsApp do Espaço Commemore com a mensagem pronta.");
+    case "clearSig": { sigStrokes = []; S.signed = false; const y = scrollY; render(); scrollTo(0, y); return; }
+    case "finish": return go("done");
+    case "restart": { Object.assign(S, { date: null, type: null, stay: false, terms: [false, false, false], signed: false, crmTab: "agenda" }); sigStrokes = []; return go("agenda"); }
+  }
+});
+document.addEventListener("input", (e) => {
+  const k = e.target.dataset && e.target.dataset.f; if (!k) return;
+  let v = e.target.value;
+  if (k === "tel") { v = maskTel(v); e.target.value = v; }
+  if (k === "cpf") { v = maskCpf(v); e.target.value = v; }
+  S.form[k] = v;
+  const f = S.form, ok = f.nome.trim().length > 2 && f.tel.replace(/\D/g, "").length >= 10 && f.hora;
+  const b = barIn.querySelector('[data-act="toContract"]'); if (b) b.disabled = !ok;
+});
+
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Espaço Lamoniê">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="70" x2="442" y2="442" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7EFE1"/>
+      <stop offset="1" stop-color="#D7B56D"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="155" y1="130" x2="365" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2F6B50"/>
+      <stop offset="1" stop-color="#173A2B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="182" fill="#FFF8EA"/>
+  <path fill="url(#leaf)" d="M144 319c72-4 126-38 160-102 16-31 35-52 66-64-4 79-42 142-104 175-40 22-83 25-122-9Z"/>
+  <path fill="#D7B56D" d="M151 336c75-18 136-59 181-123 8-12 27-1 18 12-48 70-115 116-197 136-16 4-18-21-2-25Z"/>
+  <path fill="#1F4D3A" d="M210 354V175h47v139h86v40H210Z"/>
+</svg>

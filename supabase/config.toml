@@ -1,0 +1,52 @@
+project_id = "gxescvtfityfwmhaqddd"
+
+[functions.contract-intake]
+verify_jwt = false
+
+[functions.portfolio-instagram]
+verify_jwt = false
+
+[functions.parse-contract-pdf]
+verify_jwt = false
+
+[functions.parse-contract-template]
+verify_jwt = false
+
+[functions.sign-contract]
+verify_jwt = false
+
+[functions.parse-statement-pdf]
+verify_jwt = false
+
+[functions.google-oauth-callback]
+verify_jwt = false
+
+[functions.google-calendar-sync]
+verify_jwt = false
+
+[functions.public-booking]
+verify_jwt = false
+
+[functions.manage-push]
+verify_jwt = false
+
+[functions.meta-conversion]
+verify_jwt = false
+
+[functions.create-mp-checkout]
+verify_jwt = false
+
+[functions.mp-webhook]
+verify_jwt = false
+
+[functions.instagram-insights]
+verify_jwt = false
+
+[functions.visita-api]
+verify_jwt = false
+
+[functions.finora-sync]
+verify_jwt = true
+
+[functions.finora-commission]
+verify_jwt = false

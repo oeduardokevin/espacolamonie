@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+
+# Migração — NUNCA versionar
+backup-origem/
+scripts/node_modules/
+scripts/package-lock.json
+
+.vercel
+
+# Configurações locais de assistentes e artefatos temporários
+.claude/
+.agents/
+_to_delete/
+vite.config.ts.timestamp-*.mjs
+
+# Metadados locais gerados pela CLI do Supabase
+supabase/.temp/
+
+# pasta de migração (dados + arquivos pesados)
+migration/

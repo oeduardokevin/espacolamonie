@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/demonstracao/espacocommemore", "destination": "/demonstracao/espacocommemore/index.html" },
+    { "source": "/demonstracao/espacocommemore/", "destination": "/demonstracao/espacocommemore/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
